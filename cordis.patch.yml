@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-soda-price-radar
+      name: 'dsh-soda-price-radar'
+      config:
+        enabled: true

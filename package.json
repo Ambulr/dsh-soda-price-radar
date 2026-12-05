@@ -1,0 +1,45 @@
+{
+  "name": "dsh-soda-price-radar",
+  "version": "2.2.0",
+  "type": "module",
+  "description": "多平台购物比价 skill：京东 / 淘宝 / 慢慢买，进详情页选规格读真价，只认自营与官方旗舰店，含历史价与商品评价（带刷量可疑提示）。Host 侧是空的，内容全在 SKILL.md 与 scripts/。",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "locale"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "skill",
+    "shopping",
+    "price",
+    "jd",
+    "taobao",
+    "playwright"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ambulr/dsh-soda-price-radar.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "^1.64.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
