@@ -13,7 +13,8 @@
     "skills",
     "README.md",
     "LICENSE",
-    "locale"
+    "locale",
+    "README.zh.md"
   ],
   "keywords": [
     "deepseek-harness",
