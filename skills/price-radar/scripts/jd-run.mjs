@@ -40,7 +40,18 @@ for (const arg of raw) {
       const lines = (c.innerText || '').split('\n').map((s) => s.trim()).filter(Boolean);
       const a = c.querySelector('a[href*="item.jd.com"]');
       const shop = lines[lines.length - 1] || '';
+      // 2026-12-07 修：新版搜索卡片的链接不在卡片内部，`a[href*="item.jd.com"]`
+      // 基本取不到（href 全空 → 拿不到 SKU，jd-price 没法用）。退一步：先读外层的
+      // data-sku，再从任意 a 的 href 里抠数字。
+      const holder = c.closest('[data-sku]') || c.querySelector('[data-sku]');
+      let sku = holder ? holder.getAttribute('data-sku') : '';
+      if (!sku) {
+        const anyA = c.querySelector('a[href]');
+        const m = anyA ? (anyA.getAttribute('href') || '').match(/(\d{6,})/) : null;
+        if (m) sku = m[1];
+      }
       return {
+        sku,
         href: a ? a.getAttribute('href') : '',
         lines,
         shop,
@@ -53,7 +64,7 @@ for (const arg of raw) {
 
   results.push({ kw, selfOnly, clicked, ...info });
   console.log('=== ' + kw + ' === 自营筛选 ' + clicked + ' 卡片数 ' + info.count);
-  for (const c of info.out) console.log('  ' + c.lines.join(' | '));
+  for (const c of info.out) console.log('  ' + (c.sku ? '[' + c.sku + '] ' : '') + c.lines.join(' | '));
 }
 
 const dest = path.join(outDir(), 'jd-results.json');

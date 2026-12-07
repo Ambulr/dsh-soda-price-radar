@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "dsh-soda-price-radar",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "type": "module",
   "description": "多平台购物比价 skill：京东 / 淘宝 / 慢慢买，进详情页选规格读真价，只认自营与官方旗舰店，含历史价与商品评价（带刷量可疑提示）。Host 侧是空的，内容全在 SKILL.md 与 scripts/。",
   "exports": {
